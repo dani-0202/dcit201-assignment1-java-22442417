@@ -1,4 +1,25 @@
-package PACKAGE_NAME;
-
 public class WalletTest {
+    public static void main(String[] args) {
+        MoMoWallet ama = new MoMoWallet("Ama Mensah", "0241234567", "1234");
+        MoMoWallet kofi = new MoMoWallet("Kofi Boateng", "0209876543", "5678");
+
+        System.out.println("Valid deposit of 8000: " + ama.deposit(8000));
+        System.out.println("Invalid deposit of -50: " + ama.deposit(-50));
+        System.out.println("Withdrawal with wrong PIN: " + ama.withdraw(100, "0000"));
+        System.out.println("Withdrawal of 500: " + ama.withdraw(500, "1234"));
+        System.out.println("Transfer of 1000 to Kofi: " + ama.transfer(kofi, 1000, "1234"));
+        System.out.println("Withdrawal above balance: " + ama.withdraw(7000, "1234"));
+        System.out.println("Withdrawal above daily limit: " + ama.withdraw(4000, "1234"));
+        System.out.println("PIN change: " + ama.changePin("1234", "4321"));
+        System.out.println("Withdrawal with old PIN: " + ama.withdraw(100, "1234"));
+
+        try {
+            new MoMoWallet("Yaw Owusu", "12345", "1111");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Caught: " + e.getMessage());
+        }
+
+        System.out.println(ama);
+        System.out.println(kofi);
+    }
 }
